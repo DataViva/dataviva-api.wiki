@@ -1,1 +1,1 @@
-[Reference](/reference)
+[Reference](reference)
