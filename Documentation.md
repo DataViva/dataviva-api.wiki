@@ -1,4 +1,3 @@
-# DataViva API
 ## Summary
 * **[Quickstart](#quickstart)**<br>
 * **[Dataset](#dataset)**<br>
