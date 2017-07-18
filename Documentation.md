@@ -3,7 +3,7 @@
 * **[Dataset](#dataset)**<br>
 * **[Dimensions](#dimensions)**<br>
 * **[Aggregate Functions](#aggregate-functions)**<br>
-* **[Filters](#filter)**<br>
+* **[Filters](#filters)**<br>
 * **[Limit](#limit)**<br>
 * **[Order](#order)**<br>
 * **[Metadata](#metadata)**<br>
@@ -169,12 +169,100 @@ Will return:
   ]
 }
 ```
+
+Is also possible to use the not equal operator **!=**. In this example we will filter by all years, except 2008:
+
+`http://api.staging.dataviva.info/sc/year/?year!=2008&order=year`
+
+```
+{
+  "data": [
+    [
+      2009, 
+      12, 
+      41068828, 
+      1598048, 
+      25, 
+      160974
+    ], 
+    [
+      2010, 
+      12, 
+      40432207, 
+      1600936, 
+      25, 
+      158067
+    ], 
+    [
+      2011, 
+      12, 
+      39886289, 
+      1596159, 
+      24, 
+      155655
+    ], 
+    [
+      2012, 
+      12, 
+      39268961, 
+      1594245, 
+      24, 
+      154549
+    ], 
+    [
+      2013, 
+      12, 
+      38604664, 
+      1585579, 
+      24, 
+      151561
+    ], 
+    [
+      2014, 
+      12, 
+      38247972, 
+      1574103, 
+      24, 
+      148857
+    ], 
+    [
+      2015, 
+      12, 
+      37308904, 
+      1546803, 
+      24, 
+      145776
+    ], 
+    [
+      2016, 
+      12, 
+      37035289, 
+      1530006, 
+      24, 
+      144386
+    ]
+  ], 
+  "headers": [
+    "year", 
+    "average_age", 
+    "students", 
+    "classes", 
+    "average_class_size", 
+    "schools"
+  ]
+}
+```
+
 ## Limit
+
 You can set a limit for your data. For this, use the parameter `limit`.
+
 ```
 http://api.staging.dataviva.info/sc/year/?limit=1
 ```
+
 Will return:
+
 ```
 {
   "data": [
