@@ -10,7 +10,7 @@
 ## Quickstart
 The best way to explain the features of the API gives you is to show it in use. Basically, this is how the API url looks like:
 ```
-api.staging.dataviva.info/<dataset>/<dimension>/<another_dimension>/.../?<filters>
+staging.api.dataviva.info/<dataset>/<dimension>/<another_dimension>/.../?<filters>
 ```
 And this is how the results of the queries are returned:
 ```
@@ -23,8 +23,8 @@ And this is how the results of the queries are returned:
   ]
 }
 ```
-The result is a `json` object that contains two objects: `data` and `headers`. The `data` is an `array` where each item of the array is a `array` of values and the `headers` object contains the meaning of each value. 
-As we can see in the example below. Each item of the data object contains a list of values and the value is described by the headers object and its position. So in this example, we have in each item of the data object, the year, the value and the kg.
+The result is a `json` object that contains two objects: `data` and `headers`. The `data` is an `array` where each of its items is an `array` of values and the `headers` object contains the meaning of each value. 
+As we can see in the example below. Each item of the data object contains a list of values and the value are described by the headers object and its position. So in this example, we have in each item of the data object, the year, the value and the kg.
 ```
 {
   "data": [
@@ -47,11 +47,11 @@ As we can see in the example below. Each item of the data object contains a list
 }
 ```
 ## Dataset
-The dataset specify the source of the data. Each dataset is represented by a model. You can see all datasets that are available [here](https://github.com/DataViva/dataviva-api/tree/master/app/models).
+The dataset specifies the source of the data. Each dataset is represented by a model. You can see all datasets that are available [here](https://github.com/DataViva/dataviva-api/tree/master/app/models).
 ## Dimensions
-The dimensions are the fields that allow the data can be grouped. The dimensions are specificy for each dataset. You can see wich dimensions are avaliable in the respective [model](https://github.com/DataViva/dataviva-api/tree/master/app/models). In a query you can use as many dimensions as you want.
+The dimensions are the fields that allow the data can be grouped. The dimensions are specific for each dataset. You can see which dimensions are avaliable in the respective [model](https://github.com/DataViva/dataviva-api/tree/master/app/models). In a query you can use as many dimensions as you want.
 ```
-http://api.staging.dataviva.info/secex/year/
+http://staging.api.dataviva.info/secex/year/
 ```
 ```
 {
@@ -72,7 +72,7 @@ http://api.staging.dataviva.info/secex/year/
 ```
 or
 ```
-http://api.staging.dataviva.info/secex/year/state
+http://staging.api.dataviva.info/secex/year/state
 ```
 ```
 {
@@ -95,10 +95,10 @@ http://api.staging.dataviva.info/secex/year/state
 ```
 ## Aggregate Functions
 Each model also has a list of values that are result of aggregate functions. You can see the aggregate function of each model in the `aggregate` class method in the [models](https://github.com/DataViva/dataviva-api/tree/master/app/models).
-By default, a list of values specified by the `values` class method are returned at each query. 
+By default, a list of values specified by the `values` class method is returned at each query. 
 But you can specify what values of the list of aggregate functions you want using the parameter `value`.
 ```
-  http://api.staging.dataviva.info/sc/year/?value=students
+  http://staging.api.dataviva.info/sc/year/?value=students
 ```
 Will return:
 ```
@@ -122,9 +122,9 @@ Will return:
 ```
 Is also possible to get more than one value.
 ```
-http://api.staging.dataviva.info/sc/year/?value=average_age&value=students
+http://staging.api.dataviva.info/sc/year/?value=average_age&value=students
 ```
-Wich will return this:
+Which will return this:
 ```
 {
   "data": [
@@ -148,9 +148,9 @@ Wich will return this:
 }
 ```
 ## Filters
-You can filter for any dimension available. For this, use the name of the dimension as key in the parameters list.
+You can filter by any dimension available. For this, use the name of the dimension as key in the parameters list.
 ```
-http://api.staging.dataviva.info/sc/year/?year=2014&state=31
+http://staging.api.dataviva.info/sc/year/?year=2014&state=31
 ```
 Will return:
 ```
@@ -170,9 +170,9 @@ Will return:
 }
 ```
 
-Is also possible to use the not equal operator **!=**. In this example we will filter by all years, except 2008:
+It is also possible to use the not equal operator **!=**. In this example we will filter by all years, except 2008:
 
-`http://api.staging.dataviva.info/sc/year/?year!=2008&order=year`
+`http://staging.api.dataviva.info/sc/year/?year!=2008&order=year`
 
 ```
 {
@@ -258,7 +258,7 @@ Is also possible to use the not equal operator **!=**. In this example we will f
 You can set a limit for your data. For this, use the parameter `limit`.
 
 ```
-http://api.staging.dataviva.info/sc/year/?limit=1
+http://staging.api.dataviva.info/sc/year/?limit=1
 ```
 
 Will return:
@@ -280,11 +280,11 @@ Will return:
 }
 ```
 ## Order
-You can sort your response too. For this, use the parameter `order`.
+You can also sort your response. For this, use the parameter `order`.
 ```
-http://api.staging.dataviva.info/sc/year?order=year
+http://staging.api.dataviva.info/sc/year?order=year
 ```
-And will return this:
+And it will return this:
 ```
 {
   "data": [
@@ -309,7 +309,7 @@ And will return this:
 ```
 and define the sort direction `[asc|desc]` with the parameter `direction`.
 ```
-http://api.staging.dataviva.info/sc/year?sort=year&direction=asc
+http://staging.api.dataviva.info/sc/year?sort=year&direction=asc
 ```
 Which will return:
 ```
@@ -335,16 +335,16 @@ Which will return:
 }
 ```
 ## Metadata
-There are also metadata, which summarizes basic information about data, can make it easier to search and work with specific instances of data. Each data returned by the API is a `value` or `id`. For any data that is a `id`, it is possible to get more informations about it. To do this just use the metadata API.
+There is also metadata, which summarizes basic information about data, and makes it easier to search and work with specific instances of data. Each data returned by the API is a `value` or `id`. For any data that is an `id`, it is possible to get more information about it. To do this just use the metadata API.
 This is how the metadata API looks like:
 ```
-api.staging.dataviva.info/metadata/<dimension>/[id]
+http://staging.api.dataviva.info/metadata/<dimension>/[id]
 ```
-For use it, just select the dimension of the data desired.
+For using it, just select the dimension of the data desired.
 ```
-api.staging.dataviva.info/metadata/sc_course_field
+http://staging.api.dataviva.info/metadata/sc_course_field
 ```
-Doing this, you will get a list of all itens of the data that you want.
+By doing this, you will get a list of all items of the data that you want.
 ```
 {
   "00": {
@@ -411,9 +411,9 @@ Doing this, you will get a list of all itens of the data that you want.
 ```
 But if you want just a specified item, just pass the `id` in the API.
 ```
-http://api.staging.dataviva.info/metadata/sc_course_field/12
+http://staging.api.dataviva.info/metadata/sc_course_field/12
 ```
-And return this:
+And it returns this:
 ```
 {
   "name_en": "Natural resources", 
